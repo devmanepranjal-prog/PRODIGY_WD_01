@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastel Navigation Menu</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom styles for pastel colors and transitions */
+        :root {
+            --butter-yellow: #FFFACD;
+            --baby-pink: #FFD1DC;
+            --baby-blue: #AEC6CF;
+            --mint: #B2F5EA;
+            --lavender: #E6E6FA;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Smooth scroll for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar background transition */
+        .navbar {
+            transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        /* Scrolled state */
+        .navbar-scrolled {
+            background-color: var(--white) !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Pastel hover effects for desktop */
+        .desktop-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .desktop-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background-color: transparent;
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out, background-color 0.3s ease-out;
+        }
+        .desktop-link:hover {
+            color: #333; /* Darken text on hover for contrast */
+        }
+        .desktop-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Assigning pastel colors to each link's hover */
+        .desktop-link[data-color="yellow"]:hover::after { background-color: var(--butter-yellow); }
+        .desktop-link[data-color="pink"]:hover::after { background-color: var(--baby-pink); }
+        .desktop-link[data-color="blue"]:hover::after { background-color: var(--baby-blue); }
+        .desktop-link[data-color="mint"]:hover::after { background-color: var(--mint); }
+        .desktop-link[data-color="lavender"]:hover::after { background-color: var(--lavender); }
+
+        /* Mobile menu styles */
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            background-color: rgba(255, 255, 255, 0.98); /* Slightly transparent white */
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        
+        /* Pastel hover for mobile */
+        .mobile-link:hover {
+             background-color: var(--lavender);
+        }
+        .mobile-link[data-color="yellow"]:hover { background-color: var(--butter-yellow); }
+        .mobile-link[data-color="pink"]:hover { background-color: var(--baby-pink); }
+        .mobile-link[data-color="blue"]:hover { background-color: var(--baby-blue); }
+        .mobile-link[data-color="mint"]:hover { background-color: var(--mint); }
+        .mobile-link[data-color="lavender"]:hover { background-color: var(--lavender); }
+
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="navbar fixed w-full z-50 p-4" style="background-color: var(--lavender);">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Logo / Brand Name -->
+            <a href="#home" class="text-2xl font-bold text-gray-800">Pastel Co.</a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="desktop-link text-gray-700 font-medium" data-color="yellow">Home</a>
+                <a href="#about" class="desktop-link text-gray-700 font-medium" data-color="pink">About</a>
+                <a href="#services" class="desktop-link text-gray-700 font-medium" data-color="blue">Services</a>
+                <a href="#portfolio" class="desktop-link text-gray-700 font-medium" data-color="mint">Portfolio</a>
+                <a href="#contact" class="desktop-link text-gray-700 font-medium" data-color="lavender">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-800">
+                    <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Dropdown) -->
+        <div id="mobile-menu" class="mobile-menu md:hidden absolute top-full left-0 w-full shadow-lg rounded-b-lg opacity-0 transform -translate-y-4 pointer-events-none">
+            <a href="#home" class="mobile-link block py-3 px-5 text-gray-800 font-medium" data-color="yellow">Home</a>
+            <a href="#about" class="mobile-link block py-3 px-5 text-gray-800 font-medium" data-color="pink">About</a>
+            <a href="#services" class="mobile-link block py-3 px-5 text-gray-800 font-medium" data-color="blue">Services</a>
+            <a href="#portfolio" class="mobile-link block py-3 px-5 text-gray-800 font-medium" data-color="mint">Portfolio</a>
+            <a href="#contact" class="mobile-link block py-3 px-5 text-gray-800 font-medium" data-color="lavender">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <!-- This content is just to create scrollable space -->
+    <div id="home" class="h-screen flex items-center justify-center" style="background: linear-gradient(135deg, var(--lavender) 0%, var(--butter-yellow) 100%);">
+        <h1 class="text-5xl font-bold text-gray-800">Scroll Down to See the Effect</h1>
+    </div>
+    <div id="about" class="h-screen flex items-center justify-center" style="background: linear-gradient(135deg, var(--baby-pink) 0%, var(--lavender) 100%);">
+        <h1 class="text-5xl font-bold text-gray-800">About Section</h1>
+    </div>
+    <div id="services" class="h-screen flex items-center justify-center" style="background: linear-gradient(135deg, var(--baby-blue) 0%, var(--baby-pink) 100%);">
+        <h1 class="text-5xl font-bold text-gray-800">Services Section</h1>
+    </div>
+     <div id="portfolio" class="h-screen flex items-center justify-center" style="background: linear-gradient(135deg, var(--mint) 0%, var(--baby-blue) 100%);">
+        <h1 class="text-5xl font-bold text-gray-800">Portfolio Section</h1>
+    </div>
+    <div id="contact" class="h-screen flex items-center justify-center" style="background: linear-gradient(135deg, var(--lavender) 0%, var(--mint) 100%);">
+        <h1 class="text-5xl font-bold text-gray-800">Contact Section</h1>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.getElementById('navbar');
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuOpenIcon = document.getElementById('menu-open-icon');
+            const menuCloseIcon = document.getElementById('menu-close-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            // 1. Navbar scroll effect
+            const scrollThreshold = 50; // Pixels to scroll before changing
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > scrollThreshold) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            });
+
+            // 2. Mobile menu toggle
+            menuBtn.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.contains('opacity-100');
+                if (isOpen) {
+                    // Close menu
+                    mobileMenu.classList.remove('opacity-100');
+                    mobileMenu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                    menuOpenIcon.classList.remove('hidden');
+                    menuCloseIcon.classList.add('hidden');
+                } else {
+                    // Open menu
+                    mobileMenu.classList.add('opacity-100');
+                    mobileMenu.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+                    menuOpenIcon.classList.add('hidden');
+                    menuCloseIcon.classList.remove('hidden');
+                }
+            });
+            
+            // 3. Close mobile menu when a link is clicked
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('opacity-100');
+                    mobileMenu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                    menuOpenIcon.classList.remove('hidden');
+                    menuCloseIcon.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
